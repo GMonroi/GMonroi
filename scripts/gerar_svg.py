@@ -10,21 +10,21 @@ from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
-LARGURA, ALTURA = 310, 190
-TELA = LARGURA + 22  # respiro entre os cartões
+LARGURA, ALTURA = 312, 222
+TELA = LARGURA + 40
 SEMANAS = 12
 BRASILIA = timezone(timedelta(hours=-3))
-MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
+MESES = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 FONTE = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 
 TEMAS = {
     "light": {
         "texto": "#1f2328", "apoio": "#59636e", "eixo": "#d1d9e0", "outras": "#8c959f",
-        "cores": ["#257de0", "#f47230", "#00b894", "#f2a600"],
+        "cores": ["#1867bc", "#00867c", "#db722c", "#8667c1"],
     },
     "dark": {
         "texto": "#f0f6fc", "apoio": "#9198a1", "eixo": "#3d444d", "outras": "#6e7681",
-        "cores": ["#338ced", "#e76624", "#00a888", "#d28e05"],
+        "cores": ["#63acff", "#46d8bf", "#ffa265", "#b9a0ff"],
     },
 }
 # Cada linguagem mantém a própria cor, mesmo que a ordem mude.
@@ -76,7 +76,7 @@ def por_extenso(dia, ano=True):
 
 
 def percentual(valor):
-    return "menos de 1%" if valor < 0.01 else f"{valor:.0%}"
+    return "<1%" if valor < 0.01 else f"{valor:.0%}"
 
 
 def somar_linguagens(repos):
@@ -91,14 +91,14 @@ def somar_linguagens(repos):
     ordem = sorted(total.items(), key=lambda par: -par[1])
     principais = [(nome, tam / soma) for nome, tam in ordem[:4] if tam / soma >= 0.01]
     resto = 1 - sum(parte for _, parte in principais)
-    return principais + ([("Outras", resto)] if resto > 0.0005 else [])
+    return principais + ([("Other", resto)] if resto > 0.0005 else [])
 
 
 def escolher_cores(linguagens, tema):
     livres = [i for i in range(4) if i not in {COR_FIXA.get(n) for n, _ in linguagens}]
     cores = []
     for nome, _ in linguagens:
-        if nome == "Outras":
+        if nome == "Other":
             cores.append(tema["outras"])
         else:
             indice = COR_FIXA[nome] if nome in COR_FIXA else livres.pop(0)
@@ -111,8 +111,8 @@ def moldura(tema, titulo, apoio, descricao, corpo):
 <title>{escape(descricao)}</title>
 <style>
 text {{ font-family: {FONTE}; font-size: 13px; fill: {tema['texto']} }}
-.titulo {{ font-size: 15px; font-weight: 600 }}
-.apoio {{ font-size: 12px; fill: {tema['apoio']} }}
+.titulo {{ font-size: 17px; font-weight: 600 }}
+.apoio {{ font-size: 13px; fill: {tema['apoio']} }}
 .num {{ font-variant-numeric: tabular-nums }}
 .sobe {{ transform-box: fill-box; transform-origin: bottom; animation: sobe .7s ease-out backwards }}
 .abre {{ transform-origin: 0 0; animation: abre .7s ease-out backwards }}
@@ -120,9 +120,12 @@ text {{ font-family: {FONTE}; font-size: 13px; fill: {tema['texto']} }}
 @keyframes abre {{ from {{ transform: scaleX(0) }} }}
 @media (prefers-reduced-motion: reduce) {{ .sobe, .abre {{ animation: none }} }}
 </style>
+<rect x="1" y="1" width="{TELA-2}" height="{ALTURA-2}" rx="14" fill="none" stroke="{tema['eixo']}"/>
+<g transform="translate(20 15)">
 <text class="titulo" x="0" y="18">{escape(titulo)}</text>
 <text class="apoio" x="0" y="38">{escape(apoio)}</text>
 {corpo}
+</g>
 </svg>
 """
 
@@ -130,8 +133,8 @@ text {{ font-family: {FONTE}; font-size: 13px; fill: {tema['texto']} }}
 def cartao_linguagens(repos, tema):
     linguagens = somar_linguagens(repos)
     cores = escolher_cores(linguagens, tema)
-    ultimo = max(repos, key=lambda repo: repo["pushedAt"])
-    quando = datetime.fromisoformat(ultimo["pushedAt"].replace("Z", "+00:00")).astimezone(BRASILIA)
+    if not linguagens:
+        return moldura(tema, "Public code", "No language data yet", "No language data yet", "")
 
     util = LARGURA - 2 * (len(linguagens) - 1)
     minimo = 3
@@ -141,18 +144,28 @@ def cartao_linguagens(repos, tema):
     for i, ((nome, parte), largura, cor) in enumerate(zip(linguagens, larguras, cores)):
         barra.append(f'<rect x="{x:.1f}" y="56" width="{largura:.1f}" height="8" fill="{cor}"/>')
         x += largura + 2
-        y = 88 + i * 20
+        y = 86 + i * 20
         lista.append(
             f'<circle cx="5" cy="{y - 4}" r="5" fill="{cor}"/><text x="18" y="{y}">{escape(nome)}</text>'
-            f'<text class="num" x="{LARGURA}" y="{y}" text-anchor="end">{percentual(parte)}</text>'
+            f'<text class="num" x="{LARGURA}" y="{y}" text-anchor="end">{escape(percentual(parte))}</text>'
         )
     corpo = (
         f'<clipPath id="r"><rect x="0" y="56" width="{LARGURA}" height="8" rx="4"/></clipPath>'
         f'<g clip-path="url(#r)"><g class="abre">{"".join(barra)}</g></g>\n' + "\n".join(lista)
     )
-    descricao = "Linguagens: " + ", ".join(f"{nome} {percentual(parte)}" for nome, parte in linguagens)
-    apoio = f"Último push: {ultimo['name']}, {por_extenso(quando.date())}"
-    return moldura(tema, "Linguagens", apoio, descricao, corpo)
+    ultimo = max((r.get("pushedAt") or "" for r in repos), default="")
+    if ultimo:
+        data = datetime.fromisoformat(ultimo.replace("Z", "+00:00")).astimezone(BRASILIA)
+        corpo += f'<text x="0" y="191" class="apoio">Last project push · {por_extenso(data.date())}</text>'
+    descricao = "Code by language: " + ", ".join(f"{nome} {percentual(parte)}" for nome, parte in linguagens)
+    nomes = {e["node"]["name"] for r in repos for e in r["languages"]["edges"]}
+    unidade = "language" if len(nomes) == 1 else "languages"
+    apoio = f"{len(nomes)} {unidade} · Share of public code by bytes"
+    return moldura(tema, "Language mix", apoio, descricao, corpo)
+
+
+def contribuicoes(n):
+    return "1 contribution" if n == 1 else f"{n:,} contributions"
 
 
 def cartao_contribuicoes(calendario, hoje, tema):
@@ -167,10 +180,14 @@ def cartao_contribuicoes(calendario, hoje, tema):
         for s in range(SEMANAS)
     ]
     maior = max(valores)
-    topo, base, largura = 72, 162, 18
+    topo, base, largura = 88, 162, 18
     passo = (LARGURA - largura) / (SEMANAS - 1)
     partes = [f'<path d="M0 {base + .5}H{LARGURA}" stroke="{tema["eixo"]}"/>']
-    rotulados = {SEMANAS - 1, valores.index(maior)} if maior else set()
+    ativos = sum(1 for dia, n in por_dia.items() if inicio.isoformat() <= dia <= hoje.isoformat() and n)
+    dias = "day" if ativos == 1 else "days"
+    resumo = f"{SEMANAS} weeks · {contribuicoes(sum(valores))} · {ativos} active {dias}"
+    partes.append(f'<text x="0" y="62">{resumo}</text>')
+    rotulados = {valores.index(maior)} if maior else set()
     for i, valor in enumerate(valores):
         if not valor:
             continue
@@ -181,13 +198,14 @@ def cartao_contribuicoes(calendario, hoje, tema):
             f'd="M{x:.1f} {base}V{y + 4:.1f}q0-4 4-4h{largura - 8}q4 0 4 4V{base}z"/>'
         )
         if i in rotulados:
-            partes.append(f'<text class="num" x="{x + largura / 2:.1f}" y="{y - 6:.1f}" text-anchor="middle">{valor}</text>')
+            centro = min(max(x + largura / 2, 18), LARGURA - 18)
+            partes.append(f'<text class="num" x="{centro:.1f}" y="{y - 6:.1f}" text-anchor="middle">{valor}</text>')
     partes.append(f'<text class="apoio" x="0" y="181">{por_extenso(inicio, False)}</text>')
     partes.append(f'<text class="apoio" x="{LARGURA}" y="181" text-anchor="end">{por_extenso(hoje, False)}</text>')
     total = calendario["totalContributions"]
-    apoio = f"Por semana. {total} nos últimos 12 meses"
-    descricao = f"Contribuições por semana, de {por_extenso(inicio)} a {por_extenso(hoje)}: " + ", ".join(map(str, valores))
-    return moldura(tema, "Contribuições no GitHub", apoio, descricao, "\n".join(partes))
+    apoio = f"{contribuicoes(total)} in the past year"
+    descricao = f"{apoio}. {resumo}. Weekly totals from {por_extenso(inicio)} to {por_extenso(hoje)}: " + ", ".join(map(str, valores))
+    return moldura(tema, "Contribution activity", apoio, descricao, "\n".join(partes))
 
 
 def main():
@@ -195,8 +213,6 @@ def main():
     usuario = consultar(login)
     # O repositório do perfil fica de fora: ele só contém este gerador.
     repos = [r for r in usuario["repositories"]["nodes"] if r["name"].lower() != login.lower() and r["languages"]["edges"]]
-    if not repos:
-        sys.exit("Nenhum projeto público com código.")
     hoje = datetime.now(BRASILIA).date()
     saida.mkdir(parents=True, exist_ok=True)
     for nome, tema in TEMAS.items():

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="222" viewBox="0 0 960 222" role="img" aria-labelledby="title desc">
+  <title id="title">Gabriel Lima Monroi · Platform Engineer</title>
+  <desc id="desc">São Paulo, Brazil. Three connected platform layers route requests to a network of services.</desc>
+  <defs>
+    <linearGradient id="navy" x2="1" y2=".35">
+      <stop stop-color="#091a30"/><stop offset="1" stop-color="#10335a"/>
+    </linearGradient>
+    <linearGradient id="layer" x2=".95" y2=".35">
+      <stop stop-color="#429cff"/><stop offset="1" stop-color="#1a60d3"/>
+    </linearGradient>
+    <linearGradient id="top" x2="1" y2=".25">
+      <stop stop-color="#91ffeb"/><stop offset="1" stop-color="#28c9ce"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0L64 32M0 32L64 0" stroke="#afdaff" opacity=".09" stroke-width=".8"/>
+    </pattern>
+    <clipPath id="frame"><rect width="960" height="222" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="222" fill="url(#navy)"/>
+    <path fill="url(#grid)" d="M545 0h415v222H545z"/>
+    <g fill="none" stroke-linejoin="round" stroke-width="2">
+      <path d="M771 124L649 63V39L568-1M777 125l123-62V36l77-39M770 121l-134 67v40M768 129l148 74v30" stroke="#4a91df"/>
+      <path d="M768 121l-130 65h-44l-34 17M777 121l145-73h46M772 112L612 32h-26l-70-35M772 125l119 60h31l47 23" stroke="#50ded2"/>
+      <path d="M574 96l52 26h42l101 50 103-51h41l50-25" stroke="#3286ef"/>
+    </g>
+    <g fill="#83fff0" stroke="#123456" stroke-width="3">
+      <circle cx="594" cy="186" r="6"/><circle cx="612" cy="32" r="6"/>
+      <circle cx="922" cy="48" r="6"/><circle cx="922" cy="185" r="6"/>
+      <circle cx="626" cy="122" r="5"/><circle cx="913" cy="121" r="5"/>
+    </g>
+    <g transform="translate(770 72)" stroke-linejoin="round" stroke-width="1.5">
+      <g transform="translate(0 65)">
+        <path d="M-88 0v14l88 44 88-44V0" fill="#143781" stroke="#559af9"/>
+        <path d="M0 44v14" stroke="#5396ff"/>
+        <path d="M-88 0L0-44 88 0 0 44Z" fill="#1b4f9b" stroke="#69b0ff"/>
+      </g>
+      <g transform="translate(0 33)">
+        <path d="M-88 0v14l88 44 88-44V0" fill="#11479d" stroke="#63b2ff"/>
+        <path d="M0 44v14" stroke="#62bcff"/>
+        <path d="M-88 0L0-44 88 0 0 44Z" fill="url(#layer)" stroke="#87ceff"/>
+      </g>
+      <path d="M-88 0v14l88 44 88-44V0" fill="#088b9d" stroke="#8dfbf1"/>
+      <path d="M0 44v14" stroke="#8dfbf1"/>
+      <path d="M-88 0L0-44 88 0 0 44Z" fill="url(#top)" stroke="#b5fff3"/>
+      <g fill="#0c445b">
+        <path d="M-38 0L0-19 38 0 0 19Z" fill="none" stroke="#0c445b" stroke-width="3"/>
+        <ellipse cx="-38" rx="7" ry="4"/><ellipse cx="38" rx="7" ry="4"/>
+        <ellipse cy="-19" rx="7" ry="4"/><ellipse cy="19" rx="7" ry="4"/>
+        <path d="M-12 0L0-6 12 0 0 6Z"/>
+      </g>
+    </g>
+    <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+      <text x="45" y="58" fill="#6fe4d5" font-weight="600" font-size="20" letter-spacing="3">PLATFORM ENGINEER</text>
+      <text x="42" y="127" fill="#f8fbff" font-size="53" font-weight="700" letter-spacing="-1.7">Gabriel Lima Monroi</text>
+      <text x="45" y="174" fill="#c0d6ec" font-size="21">São Paulo, Brazil</text>
+    </g>
+  </g>
+</svg>
