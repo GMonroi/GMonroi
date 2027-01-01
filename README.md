@@ -18,6 +18,17 @@ Jogos de festa no navegador: a TV vira a mesa e cada pessoa joga pelo próprio c
 
 `TypeScript` `React` `Node.js` `Colyseus`
 
+## Atividade
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GMonroi/GMonroi/svg/linguagens-dark.svg">
+  <img src="https://raw.githubusercontent.com/GMonroi/GMonroi/svg/linguagens-light.svg" alt="Linguagens dos meus projetos públicos">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GMonroi/GMonroi/svg/contribuicoes-dark.svg">
+  <img src="https://raw.githubusercontent.com/GMonroi/GMonroi/svg/contribuicoes-light.svg" alt="Minhas contribuições no GitHub por semana">
+</picture>
+
 ## Contato
 
 [LinkedIn](https://www.linkedin.com/in/gabriel-lima-monroi-7344a393/)

@@ -1,0 +1,40 @@
+name: Atualizar SVGs do perfil
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/gerar_svg.py
+      - .github/workflows/atualizar-svg.yml
+
+permissions:
+  contents: write
+
+concurrency: atualizar-svg
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gerar SVGs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/gerar_svg.py "$GITHUB_REPOSITORY_OWNER" "$RUNNER_TEMP/svg"
+
+      # O branch svg guarda só a última versão, para não gerar commits no main.
+      - name: Publicar no branch svg
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan svg
+          git rm -rfq .
+          cp "$RUNNER_TEMP"/svg/*.svg .
+          git add -- *.svg
+          git commit -qm "Atualiza SVGs"
+          git push -f origin svg
