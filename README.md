@@ -1,23 +1,24 @@
 <h1><img src="./assets/platform.svg" width="100%" alt="Gabriel Lima Monroi — Platform Engineer in São Paulo, Brazil"></h1>
 
-[LinkedIn](https://www.linkedin.com/in/gabriel-lima-monroi-7344a393/) &nbsp; · &nbsp; [Red Hat Summit São Paulo](https://www.linkedin.com/feed/update/urn:li:activity:7526833663309787136/) &nbsp; · &nbsp; [Flight Monitor](https://github.com/GMonroi/flight-monitor)
+[LinkedIn](https://www.linkedin.com/in/gabriel-lima-monroi-7344a393/) &nbsp; · &nbsp; [Summit talk](https://www.linkedin.com/feed/update/urn:li:activity:7526833663309787136/) &nbsp; · &nbsp; [Flight Monitor](https://github.com/GMonroi/flight-monitor)
 
 I build **internal developer platforms (IDPs)** that let teams run infrastructure tasks on demand. I’ve worked in financial services since 2019, starting in production support and moving into software delivery and platform engineering.
 
 At **Red Hat Summit São Paulo**, I showed how we connected an IDP to Ansible. Developers choose an operation in the portal and supply the inputs. The platform runs the playbook for them.
 
-I also work on **AI integrations for IT operations**. An agent can interpret a request. I design the platform to check permissions, validate the proposed action and record what ran.
+When I integrate **AI into IT operations**, I let the agent interpret the request. The platform checks permissions, validates the proposed action and records what ran.
 
 ## Engineering focus
 
-| Area | What I build and operate |
-| :--- | :--- |
-| Developer experience | Build self-service workflows with Backstage, Python and Go. |
-| Cloud infrastructure | Provision resources on Azure and AWS with Terraform and automate operations with Ansible. |
-| Delivery | Build CI/CD pipelines in Azure DevOps and manage Kubernetes deployments with Flux. |
-| Observability | Track application and infrastructure health with Dynatrace, Grafana and Zabbix. |
+- **Developer experience** — I build self-service workflows with Backstage, Python and Go.
+- **Cloud infrastructure** — I provision resources on Azure and AWS with Terraform and automate operations with Ansible.
+- **Delivery** — I build CI/CD pipelines in Azure DevOps and manage Kubernetes deployments with Flux.
+- **Observability** — I track application and infrastructure health with Dynatrace, Grafana and Zabbix.
 
-**Verified credentials** &nbsp; [AWS Certified Cloud Practitioner](https://www.credly.com/badges/1f7647e4-188d-4347-8784-1c658ff37d25/public_url) &nbsp; · &nbsp; [HashiCorp Certified Terraform Associate (003)](https://www.credly.com/badges/3058eaac-d32f-4abe-a6dd-2dfeb7ab2524/linked_in_profile)
+### Verified credentials
+
+- [AWS Certified Cloud Practitioner](https://www.credly.com/badges/1f7647e4-188d-4347-8784-1c658ff37d25/public_url)
+- [HashiCorp Certified Terraform Associate (003)](https://www.credly.com/badges/3058eaac-d32f-4abe-a6dd-2dfeb7ab2524/linked_in_profile)
 
 ## Selected projects
 
